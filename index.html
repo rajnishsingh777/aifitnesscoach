@@ -4,42 +4,42 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     
-    <!-- Primary Meta Tags -->
+    
     <title>AI Fitness Coach - Your Personal Training Assistant</title>
     <meta name="title" content="AI Fitness Coach - Your Personal Training Assistant" />
     <meta name="description" content="Get personalized workout and diet plans powered by AI. Transform your fitness journey with intelligent training programs tailored to your goals." />
     <meta name="keywords" content="AI fitness, workout planner, diet plan, personal trainer, fitness coach, AI training" />
     <meta name="author" content="AI Fitness Coach" />
     
-    <!-- Open Graph / Facebook -->
+    
     <meta property="og:type" content="website" />
     <meta property="og:title" content="AI Fitness Coach - Your Personal Training Assistant" />
     <meta property="og:description" content="Get personalized workout and diet plans powered by AI. Transform your fitness journey with intelligent training programs." />
     <meta property="og:image" content="/og-image.png" />
     
-    <!-- Twitter -->
+    
     <meta property="twitter:card" content="summary_large_image" />
     <meta property="twitter:title" content="AI Fitness Coach - Your Personal Training Assistant" />
     <meta property="twitter:description" content="Get personalized workout and diet plans powered by AI." />
     <meta property="twitter:image" content="/og-image.png" />
     
-    <!-- Favicon -->
+   
     <link rel="icon" type="image/svg+xml" href="/dumbbell.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     
-    <!-- Fonts -->
+   
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
     
-    <!-- Preload critical assets -->
+    
     <link rel="preload" as="style" href="/src/index.css" />
     
-    <!-- Theme Color -->
+  
     <meta name="theme-color" content="#0ea5e9" />
     
     <style>
-      /* Loading Screen Styles */
+     
       #loading-screen {
         position: fixed;
         top: 0;
@@ -98,7 +98,7 @@
         50% { transform: translateY(-20px); }
       }
 
-      /* Prevent FOUC (Flash of Unstyled Content) */
+     
       #root {
         min-height: 100vh;
       }
@@ -119,20 +119,20 @@
   </head>
   
   <body>
-    <!-- Loading Screen -->
+    
     <div id="loading-screen">
       <div class="dumbbell-icon">🏋️</div>
       <div class="loader"></div>
       <div class="loading-text">Loading AI Fitness Coach...</div>
     </div>
 
-    <!-- React Root -->
+   
     <div id="root"></div>
 
-    <!-- Main Script -->
+   
     <script type="module" src="/src/main.jsx"></script>
 
-    <!-- Hide Loading Screen After App Loads -->
+    
     <script>
       window.addEventListener('load', () => {
         setTimeout(() => {
@@ -146,7 +146,7 @@
         }, 1000);
       });
 
-      // Fallback: Hide loading screen after 5 seconds
+      
       setTimeout(() => {
         const loadingScreen = document.getElementById('loading-screen');
         if (loadingScreen && !loadingScreen.classList.contains('hidden')) {
@@ -155,16 +155,11 @@
       }, 5000);
     </script>
 
-    <!-- Service Worker Registration (Optional - for PWA) -->
+    
     <script>
       if ('serviceWorker' in navigator) {
         window.addEventListener('load', () => {
-          // Uncomment below to enable PWA features
-          // navigator.serviceWorker.register('/sw.js').then(registration => {
-          //   console.log('SW registered: ', registration);
-          // }).catch(registrationError => {
-          //   console.log('SW registration failed: ', registrationError);
-          // });
+        
         });
       }
     </script>

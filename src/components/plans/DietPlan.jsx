@@ -6,7 +6,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 
 const DietPlan = ({ diet }) => {
   const [selectedMeal, setSelectedMeal] = useState(null)
-  const [openMeals, setOpenMeals] = useState(['breakfast']) // Breakfast open by default
+  const [openMeals, setOpenMeals] = useState(['breakfast']) 
 
   if (!diet) return null
 
@@ -92,7 +92,7 @@ const DietPlan = ({ diet }) => {
               transition={{ delay: index * 0.1 }}
               className="border-2 border-slate-200 dark:border-dark-border rounded-xl overflow-hidden hover:border-green-400 dark:hover:border-green-600 transition-all"
             >
-              {/* Accordion Header */}
+              
               <button
                 onClick={() => toggleMeal(mealType)}
                 className="w-full flex items-center justify-between p-4 bg-slate-50 dark:bg-slate-800/50 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
@@ -120,7 +120,7 @@ const DietPlan = ({ diet }) => {
                 </div>
               </button>
 
-              {/* Accordion Content */}
+              
               <AnimatePresence>
                 {isOpen && (
                   <motion.div

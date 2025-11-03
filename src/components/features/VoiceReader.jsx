@@ -8,7 +8,7 @@ const VoiceReader = ({ workoutPlan, dietPlan }) => {
   const [menuPosition, setMenuPosition] = useState({ top: 0, left: 0 })
   const buttonRef = useRef(null)
 
-  // Mock TTS functions - replace with your actual service
+  
   const speakText = (text, onEnd) => {
     const utterance = new SpeechSynthesisUtterance(text)
     if (onEnd) utterance.onend = onEnd
@@ -19,7 +19,7 @@ const VoiceReader = ({ workoutPlan, dietPlan }) => {
     window.speechSynthesis.cancel()
   }
 
-  // Calculate menu position
+  
   useEffect(() => {
     if (showMenu && buttonRef.current) {
       const rect = buttonRef.current.getBoundingClientRect()
@@ -30,7 +30,7 @@ const VoiceReader = ({ workoutPlan, dietPlan }) => {
     }
   }, [showMenu])
 
-  // Close menu when clicking outside
+  
   useEffect(() => {
     const handleClickOutside = (event) => {
       if (showMenu && buttonRef.current && !buttonRef.current.contains(event.target)) {

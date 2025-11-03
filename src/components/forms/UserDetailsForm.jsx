@@ -46,7 +46,7 @@ const UserDetailsForm = ({ onPlanGenerated, setUserDetails, loading, setLoading 
       case 2:
         return formData.goal && formData.fitnessLevel && formData.location && formData.diet
       case 3:
-        return true // Step 3 is optional, always allow proceeding
+        return true
       default:
         return false
     }
@@ -116,7 +116,7 @@ const UserDetailsForm = ({ onPlanGenerated, setUserDetails, loading, setLoading 
         </p>
       </motion.div>
 
-      {/* Step Indicator */}
+      
       <div className="flex justify-center mb-8">
         <div className="flex items-center gap-4">
           {[1, 2, 3].map((s) => (
@@ -145,7 +145,7 @@ const UserDetailsForm = ({ onPlanGenerated, setUserDetails, loading, setLoading 
 
       <Card>
         <form onSubmit={handleSubmit}>
-          {/* Step 1: Personal Information */}
+          
           {step === 1 && (
             <motion.div
               initial={{ opacity: 0, x: 20 }}
@@ -206,7 +206,7 @@ const UserDetailsForm = ({ onPlanGenerated, setUserDetails, loading, setLoading 
                 />
               </div>
 
-              {/* BMI Preview */}
+              
               {formData.height && formData.weight && (
                 <div className="mt-4 p-4 bg-blue-50 dark:bg-blue-900/20 rounded-xl border border-blue-200 dark:border-blue-800">
                   <p className="text-sm text-blue-700 dark:text-blue-300">
@@ -223,7 +223,7 @@ const UserDetailsForm = ({ onPlanGenerated, setUserDetails, loading, setLoading 
             </motion.div>
           )}
 
-          {/* Step 2: Fitness Goals */}
+          
           {step === 2 && (
             <motion.div
               initial={{ opacity: 0, x: 20 }}
@@ -268,7 +268,7 @@ const UserDetailsForm = ({ onPlanGenerated, setUserDetails, loading, setLoading 
                 />
               </div>
 
-              {/* Goal Preview */}
+              
               {formData.goal && formData.fitnessLevel && (
                 <div className="mt-4 p-4 bg-green-50 dark:bg-green-900/20 rounded-xl border border-green-200 dark:border-green-800">
                   <p className="text-sm text-green-700 dark:text-green-300">
@@ -279,7 +279,7 @@ const UserDetailsForm = ({ onPlanGenerated, setUserDetails, loading, setLoading 
             </motion.div>
           )}
 
-          {/* Step 3: Health & Medical Information */}
+          
           {step === 3 && (
             <motion.div
               initial={{ opacity: 0, x: 20 }}
@@ -301,7 +301,7 @@ const UserDetailsForm = ({ onPlanGenerated, setUserDetails, loading, setLoading 
                   options={STRESS_LEVELS}
                 />
 
-                {/* Medical History Input */}
+                
                 <div>
                   <label className="block text-sm font-semibold mb-2 text-slate-700 dark:text-slate-300">
                     Medical History (Optional)
@@ -318,7 +318,7 @@ const UserDetailsForm = ({ onPlanGenerated, setUserDetails, loading, setLoading 
                   </p>
                 </div>
 
-                {/* Medications Input */}
+                
                 <div>
                   <label className="block text-sm font-semibold mb-2 text-slate-700 dark:text-slate-300">
                     Current Medications (Optional)
@@ -332,7 +332,7 @@ const UserDetailsForm = ({ onPlanGenerated, setUserDetails, loading, setLoading 
                   />
                 </div>
 
-                {/* Quick Medical Conditions */}
+                
                 <div className="p-4 bg-slate-50 dark:bg-slate-800/50 rounded-xl">
                   <p className="text-sm font-semibold text-slate-700 dark:text-slate-300 mb-3">
                     Common Conditions (Click to add):
@@ -361,7 +361,7 @@ const UserDetailsForm = ({ onPlanGenerated, setUserDetails, loading, setLoading 
                   </div>
                 </div>
 
-                {/* Medical Info Preview */}
+               
                 {(formData.medicalHistory || formData.medications) && (
                   <div className="p-4 bg-yellow-50 dark:bg-yellow-900/20 rounded-xl border-l-4 border-yellow-500">
                     <div className="flex items-start gap-3">
@@ -388,7 +388,7 @@ const UserDetailsForm = ({ onPlanGenerated, setUserDetails, loading, setLoading 
                   </div>
                 )}
 
-                {/* Health Disclaimer */}
+               
                 <div className="p-4 bg-slate-100 dark:bg-slate-800 rounded-xl">
                   <p className="text-xs text-slate-600 dark:text-slate-400 text-center">
                     <strong>Disclaimer:</strong> This AI-generated plan is for informational purposes only. 
@@ -399,7 +399,7 @@ const UserDetailsForm = ({ onPlanGenerated, setUserDetails, loading, setLoading 
             </motion.div>
           )}
 
-          {/* Navigation Buttons */}
+         
           <div className="flex justify-between mt-8 gap-4">
             {step > 1 && (
               <Button
@@ -443,7 +443,7 @@ const UserDetailsForm = ({ onPlanGenerated, setUserDetails, loading, setLoading 
             )}
           </div>
 
-          {/* Progress Indicator */}
+         
           <div className="mt-6 text-center">
             <p className="text-xs text-slate-500 dark:text-slate-400">
               Step {step} of 3 • {Math.round((step / 3) * 100)}% Complete

@@ -6,7 +6,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 
 const WorkoutPlan = ({ workout }) => {
   const [selectedExercise, setSelectedExercise] = useState(null)
-  const [openDays, setOpenDays] = useState([0]) // First day open by default
+  const [openDays, setOpenDays] = useState([0]) 
 
   if (!workout) return null
 
@@ -66,7 +66,7 @@ const WorkoutPlan = ({ workout }) => {
               transition={{ delay: index * 0.05 }}
               className="border-2 border-slate-200 dark:border-dark-border rounded-xl overflow-hidden hover:border-primary-400 dark:hover:border-primary-600 transition-all"
             >
-              {/* Accordion Header */}
+              
               <button
                 onClick={() => toggleDay(index)}
                 className="w-full flex items-center justify-between p-4 bg-slate-50 dark:bg-slate-800/50 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
@@ -98,7 +98,7 @@ const WorkoutPlan = ({ workout }) => {
                 </div>
               </button>
 
-              {/* Accordion Content */}
+            
               <AnimatePresence>
                 {isOpen && (
                   <motion.div
@@ -154,7 +154,7 @@ const WorkoutPlan = ({ workout }) => {
         })}
       </div>
 
-      {/* Rest Day Note */}
+      
       <div className="mt-4 p-4 bg-blue-50 dark:bg-blue-900/20 rounded-xl border border-blue-200 dark:border-blue-800">
         <p className="text-sm text-blue-700 dark:text-blue-300">
           🛌 <strong>Rest Day (Sunday):</strong> Recovery is just as important as training. Stay active with light walking or stretching.

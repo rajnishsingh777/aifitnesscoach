@@ -101,10 +101,10 @@ function App() {
               transition={{ duration: 0.5 }}
               className="max-w-7xl mx-auto"
             >
-              {/* User Profile & Health Status */}
+              
               <div className="glass-effect rounded-2xl p-6 md:p-8 mb-6">
                 <div className="flex flex-col lg:flex-row gap-6">
-                  {/* User Info */}
+                 
                   <div className="flex-1">
                     <div className="flex items-center gap-3 mb-4">
                       <div className="p-3 bg-gradient-to-br from-primary-600 to-blue-600 rounded-xl">
@@ -120,7 +120,7 @@ function App() {
                       </div>
                     </div>
 
-                    {/* Stats Grid */}
+                  
                     <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4">
                       <div className="bg-blue-50 dark:bg-blue-900/20 p-3 rounded-xl border border-blue-200 dark:border-blue-800">
                         <p className="text-xs text-slate-600 dark:text-slate-400">
@@ -184,7 +184,7 @@ function App() {
                       </div>
                     </div>
 
-                    {/* Fitness Details */}
+                    
                     <div className="flex flex-wrap gap-2">
                       <span className="flex items-center gap-1 bg-primary-100 dark:bg-primary-900/30 text-primary-700 dark:text-primary-300 px-3 py-1 rounded-full text-sm">
                         <Target size={14} />
@@ -207,7 +207,7 @@ function App() {
                     </div>
                   </div>
 
-                  {/* Health Status / Medical Info - Enhanced Display */}
+                  
                   {(userDetails?.medicalHistory ||
                     userDetails?.medications) && (
                     <div className="lg:w-96 bg-yellow-50 dark:bg-yellow-900/20 p-5 rounded-xl border-2 border-yellow-200 dark:border-yellow-800">
@@ -256,7 +256,7 @@ function App() {
                   )}
                 </div>
 
-                {/* Action Buttons */}
+               
                 <div className="flex gap-3 flex-wrap mt-6 pt-6 border-t border-slate-200 dark:border-slate-700">
                   <VoiceReader
                     workoutPlan={fitnessPlans?.workout}
@@ -287,7 +287,7 @@ function App() {
                 </div>
               </div>
 
-              {/* Loading State */}
+             
               {loading && (
                 <div className="glass-effect rounded-2xl p-8 mb-8">
                   <div className="flex items-center justify-center gap-4">
@@ -299,18 +299,18 @@ function App() {
                 </div>
               )}
 
-              {/* Plans Grid */}
+             
               {!loading && fitnessPlans && (
                 <>
                   <div className="flex flex-col lg:flex-row gap-6 mb-6 items-start">
                     <div className="flex-1 lg:min-h-0">
                       {" "}
-                      {/* Add min-h-0 to prevent height issues */}
+                    
                       <WorkoutPlan workout={fitnessPlans?.workout} />
                     </div>
                     <div className="flex-1 lg:min-h-0">
                       {" "}
-                      {/* Add min-h-0 to prevent height issues */}
+                      
                       <DietPlan diet={fitnessPlans?.diet} />
                     </div>
                   </div>

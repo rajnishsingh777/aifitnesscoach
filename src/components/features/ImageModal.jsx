@@ -20,7 +20,7 @@ const ImageModal = ({ title, type = 'exercise', onClose }) => {
     setUsingFallback(false)
 
     try {
-      // Generate AI image using Gemini
+      
       const aiImageData = await generateAIImage(title, type)
       
       if (aiImageData) {
@@ -69,7 +69,7 @@ const ImageModal = ({ title, type = 'exercise', onClose }) => {
           onClick={(e) => e.stopPropagation()}
           className="glass-effect rounded-2xl p-6 max-w-3xl w-full shadow-2xl"
         >
-          {/* Header */}
+          
           <div className="flex justify-between items-start mb-4">
             <div className="flex items-start gap-3">
               <div className={`p-3 rounded-xl ${
@@ -163,7 +163,7 @@ const ImageModal = ({ title, type = 'exercise', onClose }) => {
                   className="w-full h-full object-cover transition-transform duration-300 hover:scale-105"
                   onError={handleImageError}
                 />
-                {/* Gradient Overlay */}
+                
                 <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent p-6">
                   <h4 className="text-white font-bold text-xl mb-1">{title}</h4>
                   {imageData?.description && (
@@ -172,7 +172,7 @@ const ImageModal = ({ title, type = 'exercise', onClose }) => {
                     </p>
                   )}
                 </div>
-                {/* AI Badge */}
+                
                 <div className="absolute top-3 right-3 bg-gradient-to-r from-purple-500 to-pink-500 text-white px-3 py-1 rounded-full text-xs font-bold flex items-center gap-1 shadow-lg">
                   <Sparkles size={12} />
                   AI Generated
@@ -186,7 +186,7 @@ const ImageModal = ({ title, type = 'exercise', onClose }) => {
             )}
           </div>
 
-          {/* AI Description Section */}
+          
           {!loading && !error && imageData?.description && (
             <div className="mt-4 p-4 bg-purple-50 dark:bg-purple-900/20 rounded-xl border border-purple-200 dark:border-purple-800">
               <div className="flex items-start gap-2">
@@ -203,7 +203,7 @@ const ImageModal = ({ title, type = 'exercise', onClose }) => {
             </div>
           )}
 
-          {/* Info Section */}
+          
           <div className={`mt-4 p-4 rounded-xl border-l-4 ${
             type === 'exercise'
               ? 'bg-orange-50 dark:bg-orange-900/20 border-orange-500'
@@ -226,7 +226,7 @@ const ImageModal = ({ title, type = 'exercise', onClose }) => {
             </p>
           </div>
 
-          {/* Action Buttons */}
+        
           <div className="flex gap-3 mt-4">
             <button
               onClick={handleRegenerate}

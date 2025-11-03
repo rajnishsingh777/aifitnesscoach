@@ -6,18 +6,18 @@ export const generatePDF = async (userDetails, fitnessPlans) => {
   const pageHeight = pdf.internal.pageSize.getHeight()
   let yOffset = 20
 
-  // Colors
+ 
   const colors = {
-    primary: [41, 128, 185],     // Blue
-    secondary: [46, 204, 113],   // Green
-    accent: [155, 89, 182],      // Purple
-    warning: [241, 196, 15],     // Yellow
-    dark: [52, 73, 94],          // Dark Blue
-    light: [236, 240, 241],      // Light Gray
-    text: [44, 62, 80]           // Text Color
+    primary: [41, 128, 185],     
+    secondary: [46, 204, 113],   
+    accent: [155, 89, 182],      
+    warning: [241, 196, 15],   
+    dark: [52, 73, 94],          
+    light: [236, 240, 241],      
+    text: [44, 62, 80]           
   }
 
-  // Helper function to draw rounded rectangles
+  
   const drawRoundedRect = (x, y, width, height, radius, color = null, fill = false) => {
     pdf.setDrawColor(...color || colors.dark)
     if (fill) {
@@ -28,7 +28,7 @@ export const generatePDF = async (userDetails, fitnessPlans) => {
     }
   }
 
-  // Helper function to add section headers
+  
   const addSectionHeader = (title, y, color = colors.primary) => {
     pdf.setFillColor(...color)
     pdf.roundedRect(15, y, pageWidth - 30, 8, 4, 4, 'F')
@@ -39,85 +39,84 @@ export const generatePDF = async (userDetails, fitnessPlans) => {
     return y + 15
   }
 
-  // ========== COLORFUL HALF-PAGE COVER WITH HEALTH ICONS ==========
+  
   const coverHeight = pageHeight / 2
   
-  // Multi-color gradient background
+  
   pdf.setFillColor(...colors.primary)
   pdf.rect(0, 0, pageWidth, coverHeight, 'F')
   
-  // Vibrant colored circles overlay
-  pdf.setFillColor(46, 204, 113, 0.3) // Green
+
+  pdf.setFillColor(46, 204, 113, 0.3) 
   pdf.circle(-15, 30, 40, 'F')
   
-  pdf.setFillColor(241, 196, 15, 0.3) // Yellow
+  pdf.setFillColor(241, 196, 15, 0.3) 
   pdf.circle(pageWidth + 10, 50, 45, 'F')
   
-  pdf.setFillColor(155, 89, 182, 0.3) // Purple
+  pdf.setFillColor(155, 89, 182, 0.3) 
   pdf.circle(pageWidth - 30, coverHeight + 10, 50, 'F')
   
-  pdf.setFillColor(231, 76, 60, 0.3) // Red
+  pdf.setFillColor(231, 76, 60, 0.3) 
   pdf.circle(20, coverHeight - 20, 35, 'F')
   
-  // Health Icons - Dumbbell (Left)
+  
   const iconSize = 20
   const leftIconX = 30
   const iconY = 60
   
-  // Dumbbell
-  pdf.setFillColor(46, 204, 113) // Green
+  
+  pdf.setFillColor(46, 204, 113) 
   pdf.circle(leftIconX, iconY, 4, 'F')
   pdf.circle(leftIconX + 15, iconY, 4, 'F')
   pdf.setLineWidth(2)
   pdf.setDrawColor(46, 204, 113)
   pdf.line(leftIconX + 4, iconY, leftIconX + 11, iconY)
   
-  // Heart Icon (Right)
+
   const rightIconX = pageWidth - 30
-  pdf.setFillColor(231, 76, 60) // Red
-  // Simple heart shape using circles and triangle
+  pdf.setFillColor(231, 76, 60) 
   pdf.circle(rightIconX - 3, iconY - 2, 4, 'F')
   pdf.circle(rightIconX + 3, iconY - 2, 4, 'F')
   pdf.triangle(rightIconX - 7, iconY, rightIconX + 7, iconY, rightIconX, iconY + 8, 'F')
   
-  // Apple Icon (Left Bottom)
+  
   const appleX = 35
   const appleY = coverHeight - 30
-  pdf.setFillColor(241, 196, 15) // Yellow
+  pdf.setFillColor(241, 196, 15) 
   pdf.circle(appleX, appleY, 6, 'F')
   pdf.setFillColor(46, 204, 113)
-  pdf.rect(appleX - 1, appleY - 10, 2, 5, 'F') // Stem
+  pdf.rect(appleX - 1, appleY - 10, 2, 5, 'F') 
   
-  // Running figure (Right Bottom) - Simple stick figure
+  
   const runX = pageWidth - 35
   const runY = coverHeight - 35
   pdf.setLineWidth(2.5)
-  pdf.setDrawColor(155, 89, 182) // Purple
-  pdf.circle(runX, runY, 4, 'S') // Head
-  pdf.line(runX, runY + 4, runX, runY + 15) // Body
-  pdf.line(runX, runY + 7, runX - 6, runY + 12) // Left arm
-  pdf.line(runX, runY + 7, runX + 7, runY + 10) // Right arm
-  pdf.line(runX, runY + 15, runX - 5, runY + 24) // Left leg
-  pdf.line(runX, runY + 15, runX + 6, runY + 22) // Right leg
+  pdf.setDrawColor(155, 89, 182) 
+  pdf.circle(runX, runY, 4, 'S') 
+  pdf.line(runX, runY + 4, runX, runY + 15) 
+  pdf.line(runX, runY + 7, runX - 6, runY + 12) 
+  pdf.line(runX, runY + 7, runX + 7, runY + 10) 
+  pdf.line(runX, runY + 15, runX - 5, runY + 24) 
+  pdf.line(runX, runY + 15, runX + 6, runY + 22) 
   
-  // Main title - compact and centered
+  
   pdf.setTextColor(255, 255, 255)
   pdf.setFontSize(32)
   pdf.setFont('helvetica', 'bold')
   pdf.text('FITNESS PLAN', pageWidth / 2, 70, { align: 'center' })
   
-  // Subtitle with colorful underline
+  
   pdf.setFontSize(13)
   pdf.setFont('helvetica', 'normal')
   pdf.text('Personalized Training & Nutrition Guide', pageWidth / 2, 85, { align: 'center' })
   
-  // Colorful decorative line under subtitle
+  
   const lineY = 90
   const lineSegments = [
-    { color: [231, 76, 60], start: 0 },      // Red
-    { color: [241, 196, 15], start: 0.25 },  // Yellow
-    { color: [46, 204, 113], start: 0.5 },   // Green
-    { color: [155, 89, 182], start: 0.75 }   // Purple
+    { color: [231, 76, 60], start: 0 },      
+    { color: [241, 196, 15], start: 0.25 },  
+    { color: [46, 204, 113], start: 0.5 },   
+    { color: [155, 89, 182], start: 0.75 }   
   ]
   
   const lineWidth = 80
@@ -135,17 +134,16 @@ export const generatePDF = async (userDetails, fitnessPlans) => {
     )
   })
 
-  // ========== CONTENT STARTS ON SAME PAGE ==========
+  
   yOffset = coverHeight + 15
 
-  // Personal Details Section
   yOffset = addSectionHeader('PERSONAL DETAILS', yOffset, colors.primary)
   
   pdf.setTextColor(...colors.text)
   pdf.setFontSize(10)
   pdf.setFont('helvetica', 'normal')
 
-  // Personal details in a bordered box
+  
   drawRoundedRect(15, yOffset, pageWidth - 30, 35, 3, colors.light, true)
   drawRoundedRect(15, yOffset, pageWidth - 30, 35, 3, colors.primary, false)
 
@@ -169,13 +167,13 @@ export const generatePDF = async (userDetails, fitnessPlans) => {
 
   yOffset += 45
 
-  // Check if we need a new page
+  
   if (yOffset > pageHeight - 60) {
     pdf.addPage()
     yOffset = 20
   }
 
-  // Workout Plan Section
+  
   yOffset = addSectionHeader('WORKOUT PLAN', yOffset, colors.secondary)
 
   if (fitnessPlans.workout?.overview) {
@@ -183,7 +181,7 @@ export const generatePDF = async (userDetails, fitnessPlans) => {
     pdf.setFontSize(10)
     pdf.setFont('helvetica', 'normal')
     
-    // Overview in a styled box
+    
     drawRoundedRect(15, yOffset, pageWidth - 30, 25, 3, [249, 251, 253], true)
     drawRoundedRect(15, yOffset, pageWidth - 30, 25, 3, colors.secondary, false)
     
@@ -192,7 +190,7 @@ export const generatePDF = async (userDetails, fitnessPlans) => {
     yOffset += 30
   }
 
-  // Weekly Schedule
+  
   if (fitnessPlans.workout?.weeklySchedule) {
     if (yOffset > pageHeight - 60) {
       pdf.addPage()
@@ -211,11 +209,11 @@ export const generatePDF = async (userDetails, fitnessPlans) => {
         yOffset = 20
       }
 
-      // Day card
+      
       drawRoundedRect(15, yOffset, pageWidth - 30, 25, 3, [249, 251, 253], true)
       drawRoundedRect(15, yOffset, pageWidth - 30, 25, 3, colors.secondary, false)
 
-      // Day header
+      
       pdf.setFont('helvetica', 'bold')
       pdf.setTextColor(...colors.secondary)
       pdf.text(`${day.day.toUpperCase()}`, 20, yOffset + 7)
@@ -223,7 +221,7 @@ export const generatePDF = async (userDetails, fitnessPlans) => {
       pdf.setTextColor(100, 100, 100)
       pdf.text(`Focus: ${day.focus}`, 20, yOffset + 13)
 
-      // Exercises
+      
       if (day.exercises) {
         let exerciseText = day.exercises.slice(0, 3).map(ex => 
           `${ex.name} (${ex.sets}x${ex.reps})`
@@ -241,7 +239,7 @@ export const generatePDF = async (userDetails, fitnessPlans) => {
     })
   }
 
-  // ========== DIET PLAN SECTION ==========
+  
   pdf.addPage()
   yOffset = 20
 
@@ -258,7 +256,7 @@ export const generatePDF = async (userDetails, fitnessPlans) => {
     yOffset += 30
   }
 
-  // Daily Calories
+  
   if (fitnessPlans.diet?.dailyCalories) {
     drawRoundedRect(15, yOffset, pageWidth - 30, 15, 3, [254, 249, 231], true)
     drawRoundedRect(15, yOffset, pageWidth - 30, 15, 3, colors.warning, false)
@@ -269,7 +267,7 @@ export const generatePDF = async (userDetails, fitnessPlans) => {
     yOffset += 22
   }
 
-  // Meals Section
+  
   const meals = [
     { type: 'breakfast', label: 'BREAKFAST', color: colors.warning },
     { type: 'lunch', label: 'LUNCH', color: colors.secondary },
@@ -289,7 +287,7 @@ export const generatePDF = async (userDetails, fitnessPlans) => {
       pdf.text(meal.label, 15, yOffset)
       yOffset += 7
 
-      // Meal items in a styled box
+      
       drawRoundedRect(15, yOffset, pageWidth - 30, 30, 3, [249, 251, 253], true)
       drawRoundedRect(15, yOffset, pageWidth - 30, 30, 3, meal.color, false)
 
@@ -311,13 +309,13 @@ export const generatePDF = async (userDetails, fitnessPlans) => {
     }
   })
 
-  // ========== AI TIPS & MOTIVATION SECTION ==========
+  
   pdf.addPage()
   yOffset = 20
 
   yOffset = addSectionHeader('AI TIPS & MOTIVATION', yOffset, colors.warning)
 
-  // Motivation Quote
+  
   if (fitnessPlans.tips?.motivation) {
     drawRoundedRect(15, yOffset, pageWidth - 30, 25, 3, [254, 249, 231], true)
     drawRoundedRect(15, yOffset, pageWidth - 30, 25, 3, colors.warning, false)
@@ -330,7 +328,7 @@ export const generatePDF = async (userDetails, fitnessPlans) => {
     yOffset += 35
   }
 
-  // Lifestyle Tips
+
   if (fitnessPlans.tips?.lifestyle) {
     pdf.setFont('helvetica', 'bold')
     pdf.setTextColor(...colors.warning)
@@ -356,7 +354,7 @@ export const generatePDF = async (userDetails, fitnessPlans) => {
     })
   }
 
-  // Workout Tips
+  
   if (fitnessPlans.tips?.workoutTips) {
     if (yOffset > pageHeight - 60) {
       pdf.addPage()
@@ -387,7 +385,7 @@ export const generatePDF = async (userDetails, fitnessPlans) => {
     })
   }
 
-  // Nutrition Tips
+  
   if (fitnessPlans.tips?.nutritionTips) {
     if (yOffset > pageHeight - 60) {
       pdf.addPage()
@@ -418,7 +416,7 @@ export const generatePDF = async (userDetails, fitnessPlans) => {
     })
   }
 
-  // Recovery Tips
+
   if (fitnessPlans.tips?.recoveryTips) {
     if (yOffset > pageHeight - 60) {
       pdf.addPage()
@@ -449,7 +447,7 @@ export const generatePDF = async (userDetails, fitnessPlans) => {
     })
   }
 
-  // ========== IMPORTANT NOTES SECTION ==========
+  
   pdf.addPage()
   yOffset = 20
 
@@ -479,7 +477,7 @@ export const generatePDF = async (userDetails, fitnessPlans) => {
     yOffset += 8
   })
 
-  // ========== FINAL MOTIVATIONAL MESSAGE ==========
+  
   if (yOffset > pageHeight - 50) {
     pdf.addPage()
     yOffset = 20
@@ -501,17 +499,17 @@ export const generatePDF = async (userDetails, fitnessPlans) => {
   pdf.setFont('helvetica', 'bold')
   pdf.text('God Bless You!', pageWidth / 2, yOffset, { align: 'center' })
 
-  // Footer on all pages
+
   const totalPages = pdf.internal.getNumberOfPages()
   for (let i = 1; i <= totalPages; i++) {
     pdf.setPage(i)
     
-    // Page number
+    
     pdf.setFontSize(8)
     pdf.setTextColor(150, 150, 150)
     pdf.text(`Page ${i} of ${totalPages}`, pageWidth / 2, pageHeight - 10, { align: 'center' })
     
-    // Decorative footer line (only on content pages, not cover)
+    
     if (i > 1) {
       pdf.setDrawColor(...colors.light)
       pdf.setLineWidth(0.3)
@@ -519,7 +517,7 @@ export const generatePDF = async (userDetails, fitnessPlans) => {
     }
   }
 
-  // Save PDF
+  
   const fileName = `${userDetails.name.replace(/\s+/g, '_')}_Fitness_Plan.pdf`
   pdf.save(fileName)
 }

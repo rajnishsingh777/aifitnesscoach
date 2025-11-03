@@ -7,18 +7,18 @@ if (!API_KEY) {
 
 const genAI = new GoogleGenerativeAI(API_KEY)
 
-// Cache for available models and working model
+
 let availableModels = null
 let workingModel = null
 
-// Fetch available models from Google API
+
 export const listAvailableModels = async () => {
   if (availableModels) return availableModels
 
   try {
     console.log('🔍 Fetching available Gemini models...')
     
-    // Use the REST API to list models
+    
     const response = await fetch(
       `https://generativelanguage.googleapis.com/v1beta/models?key=${API_KEY}`
     )
@@ -29,7 +29,7 @@ export const listAvailableModels = async () => {
     
     const data = await response.json()
     
-    // Filter models that support generateContent
+    
     availableModels = data.models
       .filter(model => model.supportedGenerationMethods?.includes('generateContent'))
       .map(model => model.name.replace('models/', ''))
@@ -40,19 +40,19 @@ export const listAvailableModels = async () => {
   } catch (error) {
     console.error('❌ Error fetching models:', error)
     
-    // Fallback to known working models
+    
     availableModels = ['gemini-1.5-flash', 'gemini-1.5-pro', 'gemini-pro']
     return availableModels
   }
 }
 
-// Get a working model
+
 const getWorkingModel = async () => {
   if (workingModel) return workingModel
 
   const models = await listAvailableModels()
   
-  // Prioritize flash models (faster and cheaper)
+  
   const prioritizedModels = [
     ...models.filter(m => m.includes('flash')),
     ...models.filter(m => m.includes('pro')),
@@ -79,13 +79,13 @@ const getWorkingModel = async () => {
   throw new Error('No working Gemini model found')
 }
 
-// Helper: Calculate BMI
+
 const calculateBMI = (weight, height) => {
   const heightInMeters = height / 100
   return (weight / (heightInMeters * heightInMeters)).toFixed(1)
 }
 
-// Helper: Calculate target calories
+
 const calculateCalories = (userDetails) => {
   const { weight, height, age, gender, goal } = userDetails
   
@@ -108,7 +108,7 @@ const calculateCalories = (userDetails) => {
   return `${Math.round(tdee - 100)}-${Math.round(tdee + 100)}`
 }
 
-// Main function to generate fitness plan
+
 export const generateFitnessPlan = async (userDetails) => {
   const maxRetries = 2
   let lastError = null
@@ -239,12 +239,12 @@ Generate now:`
       
       console.log('📥 Response received')
       
-      // Clean response
+      
       text = text.trim()
       text = text.replace(/```json\s*/gi, '')
       text = text.replace(/```\s*/g, '')
       
-      // Find JSON
+      
       const jsonMatch = text.match(/\{[\s\S]*\}/s)
       if (!jsonMatch) {
         throw new Error('No JSON found in response')
@@ -252,7 +252,7 @@ Generate now:`
       
       const parsedData = JSON.parse(jsonMatch[0])
       
-      // Validate
+      
       if (!parsedData.workout?.weeklySchedule || parsedData.workout.weeklySchedule.length < 6) {
         throw new Error('Invalid plan structure')
       }
@@ -273,7 +273,7 @@ Generate now:`
   throw lastError
 }
 
-// Generate motivation quote
+
 export const generateMotivationQuote = async () => {
   try {
     const modelName = await getWorkingModel()
@@ -293,7 +293,7 @@ export const generateMotivationQuote = async () => {
   }
 }
 
-// Generate AI image
+
 export const generateAIImage = async (itemName, type = 'exercise') => {
   try {
     const modelName = await getWorkingModel()
